@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealthX — Family Health SaaS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="theme-default">
+
+  <canvas id="confetti-canvas"></canvas>
+  <div id="coin-burst-layer"></div>
+
+  <!-- ===================== SIGNUP PAGE ===================== -->
+  <div id="signup-page" class="page active">
+    <div class="signup-bg-orbs">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+
+    <div class="signup-card glass">
+      <div class="signup-logo">⚡ HealthX</div>
+      <h1 class="signup-title">Your Health Journey Starts Here</h1>
+      <p class="signup-sub">Smart. Personal. Rewarding.</p>
+
+      <form id="signup-form" onsubmit="handleSignup(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="inp-name" placeholder="e.g. Aditi Sharma" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="inp-phone" placeholder="+91 98765 43210" required/>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" id="inp-age" placeholder="e.g. 18" min="5" max="100" required/>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="inp-email" placeholder="you@email.com" required/>
+          </div>
+        </div>
+
+        <!-- Gender Cards -->
+        <div class="gender-section">
+          <label class="gender-label">Select Gender</label>
+          <div class="gender-cards">
+            <div class="gender-card" id="card-male" onclick="selectGender('male')">
+              <div class="gender-icon">♂</div>
+              <div class="gender-name">Male</div>
+              <div class="gender-theme-hint">Midnight Blue × Neon Green</div>
+            </div>
+            <div class="gender-card" id="card-female" onclick="selectGender('female')">
+              <div class="gender-icon">♀</div>
+              <div class="gender-name">Female</div>
+              <div class="gender-theme-hint">Royal Purple × Soft Pink</div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-signup" id="btn-signup" disabled>
+          <span>Enter HealthX</span> <span class="btn-arrow">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <div id="dashboard-page" class="page">
+
+    <!-- Top Bar -->
+    <header class="topbar glass">
+      <div class="topbar-brand">⚡ HealthX</div>
+      <div class="topbar-greeting" id="topbar-greeting">Hello!</div>
+      <div class="topbar-right">
+        <div class="coin-counter" id="coin-counter">
+          <span class="coin-icon">🪙</span>
+          <span id="coin-value">0</span>
+          <span class="coin-label">Coins</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">← Exit</button>
+      </div>
+    </header>
+
+    <!-- Nav Tabs -->
+    <nav class="dash-nav glass">
+      <button class="nav-tab active" onclick="switchDashTab('tasks', this)">📋 Tasks</button>
+      <button class="nav-tab" onclick="switchDashTab('diet', this)">🥗 Diet Plan</button>
+      <button class="nav-tab" onclick="switchDashTab('exercise', this)">💪 Exercise</button>
+      <button class="nav-tab" onclick="switchDashTab('progress', this)">📊 Progress</button>
+    </nav>
+
+    <main class="dash-main">
+
+      <!-- ---- TASKS TAB ---- -->
+      <div class="dash-tab active" id="tab-tasks">
+        <div class="tab-header">
+          <h2 class="tab-title" id="tasks-title">Today's Health Tasks</h2>
+          <div class="tasks-progress-wrap">
+            <span id="tasks-done-count">0/0 done</span>
+            <div class="mini-progress-track"><div class="mini-progress-fill" id="mini-progress-fill"></div></div>
+          </div>
+        </div>
+        <div class="tasks-grid" id="tasks-grid"></div>
+      </div>
+
+      <!-- ---- DIET TAB ---- -->
+      <div class="dash-tab" id="tab-diet">
+        <h2 class="tab-title">Diet Plan 🥗</h2>
+        <div class="diet-grid" id="diet-grid"></div>
+      </div>
+
+      <!-- ---- EXERCISE TAB ---- -->
+      <div class="dash-tab" id="tab-exercise">
+        <h2 class="tab-title">Exercise Session 💪</h2>
+        <div class="exercise-list" id="exercise-list"></div>
+      </div>
+
+      <!-- ---- PROGRESS TAB ---- -->
+      <div class="dash-tab" id="tab-progress">
+        <h2 class="tab-title">Your Progress 📊</h2>
+        <div class="progress-cards" id="progress-cards"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
